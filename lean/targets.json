@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215009-12EF-GuoPartialNegativityHHatSubadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any finite-dimensional bipartite density matrix $\\rho_{AB}$, let $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$ be its reduced density matrices. For a density matrix $\\rho$, write $\\delta_1(\\rho)\\ge\\delta_2(\\rho)$ for its two largest eigenvalues, counted with multiplicity, and define $\\hat h(\\rho)=\\sqrt{\\delta_1(\\rho)\\delta_2(\\rho)}$. Is $\\hat h$ subadditive, that is, does $$\\hat h(\\rho_{AB})\\le\\hat h(\\rho_A)+\\hat h(\\rho_B)$$ hold for every such $\\rho_{AB}$?",
+          "title": "Guo’s conjecture on subadditivity of the reduced function of partial negativity (Eq. (24))",
+          "value": "The source uses subadditivity as a condition in its construction of complete multipartite entanglement measures. Settling the unrestricted inequality determines whether that condition holds for the partial-negativity reduced function $\\hat h$ in arbitrary finite dimensions."
+        },
+        "zh": {
+          "statement": "任取有限维二体密度矩阵 $\\rho_{AB}$，令 $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ 和 $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$ 为其约化密度矩阵。对密度矩阵 $\\rho$，记按重数计的两个最大特征值为 $\\delta_1(\\rho)\\ge\\delta_2(\\rho)$，定义 $\\hat h(\\rho)=\\sqrt{\\delta_1(\\rho)\\delta_2(\\rho)}$。问 $\\hat h$ 是否具有次可加性，即是否对每个这样的 $\\rho_{AB}$ 都有 $$\\hat h(\\rho_{AB})\\le\\hat h(\\rho_A)+\\hat h(\\rho_B)$$？",
+          "title": "Guo 关于部分负性约化函数次可加性的猜想（式 (24)）",
+          "value": "原文将次可加性用作构造完全多体纠缠度量的条件之一。解决该无维数限制的不等式，能够确定部分负性的约化函数 $\\hat h$ 在任意有限维数下是否满足这一条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu Guo"
+        ],
+        "locator": "arXiv:2301.00334v3, §III.B, equation (24), printed and PDF p. 5. The definition of the reduced function is in §III.A, pp. 4–5, and Table I, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Yu Guo posed the unrestricted subadditivity conjecture in equation (24) of the preprint and retained it in v3. TrureTuring refutes the full conjecture at fixed revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 in D5.S3.Quantum.Entanglement.PartialNegativity.GuoHatSubadditivityRefutation.result, using a density state on two five-dimensional local systems with joint value 1/2 and marginal values 1/5 each.",
+        "revision": "7621e796d14e467eba44e5daecfd91f5feb694b2",
+        "sha256": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995"
+      },
+      "state": "preparing",
+      "target_digest": "37df5063b7de831d997e404bf0932a785fe16e046dc3fb671cfb282317f9f1a5"
+    }
+  }
 }
