@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The local systems are finite-dimensional complex Hilbert spaces of arbitrary dimensions $d_A,d_B$.",
+      "id": "universal-domain",
+      "lean_fragment": "∀ (dA dB : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n      (hρ : GuoPartialNegativity.IsDensity ρ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The joint state $\\rho_{AB}$ is positive semidefinite and has trace one.",
+      "id": "density-hypothesis",
+      "lean_fragment": "def GuoPartialNegativity.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$",
+      "id": "first-marginal",
+      "lean_fragment": "noncomputable def GuoPartialNegativity.traceRight {A B : Type*} [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun i j => ∑ b, ρ (i, b) (j, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$",
+      "id": "second-marginal",
+      "lean_fragment": "noncomputable def GuoPartialNegativity.traceLeft {A B : Type*} [Fintype A]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun i j => ∑ a, ρ (a, i) (a, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix $\\rho$, write $\\delta_1(\\rho)\\ge\\delta_2(\\rho)$ for its two largest eigenvalues, counted with multiplicity, and define $\\hat h(\\rho)=\\sqrt{\\delta_1(\\rho)\\delta_2(\\rho)}$.",
+      "id": "spectral-reduced-function",
+      "lean_fragment": "noncomputable def GuoPartialNegativity.hHat {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : Matrix n n ℂ) (hρ : ρ.IsHermitian) : ℝ :=\n  if h : 2 ≤ Fintype.card n then\n    Real.sqrt (hρ.eigenvalues₀ ⟨0, by omega⟩ * hρ.eigenvalues₀ ⟨1, by omega⟩)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension one, the convention for the missing second eigenvalue is $\\delta_2=0$. The Lean target ranges over all natural dimensions, with the trace-one hypothesis excluding empty joint systems.",
+      "id": "dimension-boundary",
+      "lean_fragment": "if h : 2 ≤ Fintype.card n then\n    Real.sqrt (hρ.eigenvalues₀ ⟨0, by omega⟩ * hρ.eigenvalues₀ ⟨1, by omega⟩)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\hat h$ subadditive, that is, does $$\\hat h(\\rho_{AB})\\le\\hat h(\\rho_A)+\\hat h(\\rho_B)$$ hold for every such $\\rho_{AB}$?",
+      "id": "subadditivity",
+      "lean_fragment": "GuoPartialNegativity.hHat ρ hρ.1.1 ≤\n      GuoPartialNegativity.hHat (GuoPartialNegativity.traceRight ρ) (by\n        apply Matrix.IsHermitian.ext\n        intro i j\n        simp only [GuoPartialNegativity.traceRight, star_sum]\n        exact Finset.sum_congr rfl fun b _ => hρ.1.1.apply (i, b) (j, b)) +\n      GuoPartialNegativity.hHat (GuoPartialNegativity.traceLeft ρ) (by\n        apply Matrix.IsHermitian.ext\n        intro i j\n        simp only [GuoPartialNegativity.traceLeft, star_sum]\n        exact Finset.sum_congr rfl fun a _ => hρ.1.1.apply (a, i) (a, j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7621e796d14e467eba44e5daecfd91f5feb694b2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the inequality for every finite bipartite density matrix. It computes the reduced function with the two largest eigenvalues counted with multiplicity and obtains the two marginals by partial trace.",
+      "credit": "Yu Guo posed the subadditivity conjecture in equation twenty-four of Complete genuine multipartite entanglement monotone. Trureturing subsequently formalized a counterexample with five dimensions on each side.",
+      "motivation": "Guo uses subadditivity of the reduced function in criteria for completeness of multipartite entanglement measures. The question tests this condition for the reduced function of partial negativity in every finite dimension.",
+      "statement": "For any finite-dimensional bipartite density matrix $\\rho_{AB}$, let $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$ be its reduced density matrices. For a density matrix $\\rho$, write $\\delta_1(\\rho)\\ge\\delta_2(\\rho)$ for its two largest eigenvalues, counted with multiplicity, and define $\\hat h(\\rho)=\\sqrt{\\delta_1(\\rho)\\delta_2(\\rho)}$. Is $\\hat h$ subadditive, that is, does $$\\hat h(\\rho_{AB})\\le\\hat h(\\rho_A)+\\hat h(\\rho_B)$$ hold for every such $\\rho_{AB}$?",
+      "title": "Guo’s conjecture on subadditivity of the reduced function of partial negativity (Eq. (24))"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个有限维二体密度矩阵陈述该不等式。约化函数使用按重数计的两个最大特征值，两个边缘态分别由偏迹给出。",
+      "credit": "Yu Guo 在《完全真正多体纠缠单调量》的第二十四式提出次可加性猜想。Trureturing 随后将两个局部系统均为五维的反例形式化。",
+      "motivation": "Yu Guo 在判定多体纠缠度量的完全性时使用了约化函数的次可加性。此题检验部分负性的约化函数在任意有限维复系统中是否满足这一条件。",
+      "statement": "任取有限维二体密度矩阵 $\\rho_{AB}$，令 $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ 和 $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$ 为其约化密度矩阵。对密度矩阵 $\\rho$，记按重数计的两个最大特征值为 $\\delta_1(\\rho)\\ge\\delta_2(\\rho)$，定义 $\\hat h(\\rho)=\\sqrt{\\delta_1(\\rho)\\delta_2(\\rho)}$。问 $\\hat h$ 是否具有次可加性，即是否对每个这样的 $\\rho_{AB}$ 都有 $$\\hat h(\\rho_{AB})\\le\\hat h(\\rho_A)+\\hat h(\\rho_B)$$？",
+      "title": "Guo 关于部分负性约化函数次可加性的猜想（式 (24)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215009-12EF-GuoPartialNegativityHHatSubadditivity",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes either local dimension being zero. On a one-dimensional state the second eigenvalue is taken as zero, consistent with vanishing on pure local states. With a one-dimensional factor the other marginal has the joint spectrum.",
+    "correspondence": {
+      "conclusion": "The joint value is at most the sum of the values on the first and second marginals. The frozen proposition is the affirmative direction of the conjecture.",
+      "correspondence": "Finite index types represent the two subsystems. The two partial traces are entrywise sums, and the two leading entries of the decreasing Hermitian eigenvalue list give the spectral formula used in each term.",
+      "definitions": "The paper defines the function in Section Three, subsection A and Table One as the square root of the product of the two largest eigenvalues. Each marginal is the partial trace over the other subsystem.",
+      "hypotheses": "The quantifier ranges over all finite local dimensions and all positive semidefinite complex joint matrices with trace one. The joint density condition supplies Hermiticity.",
+      "reviewer": "site-review-epwU0UEiDgV20bWYHmXo4s5Xe1q53oxd4eQJcfuqoiE",
+      "scope": "The proposition is the complete unrestricted subadditivity conjecture of Yu Guo. The separate concavity and equality questions and the consequences for later multipartite constructions have their own scope.",
+      "source_statement": "Section Three, subsection B, equation twenty-four asks whether the reduced function of the joint state is bounded above by the sum of its values on the two marginals for every bipartite density matrix."
+    },
+    "dependencies": "The target uses Mathlib for finite matrices, positive semidefiniteness, the trace, and ordered Hermitian eigenvalues. The marginal Hermitian proofs follow entrywise from the joint Hermitian matrix. The Trureturing disproof is a separate submission.",
+    "domains": "Both local dimensions range over natural numbers. The complex joint matrix is indexed by the product of the two finite index types, and the reduced function takes real values.",
+    "nonvacuity": "For every pair of positive local dimensions a normalized projection onto a joint basis vector is a positive semidefinite matrix of trace one. The density condition does not select only pure states.",
+    "preparer": "site-publication-7621e796d14e467eba44e5daecfd91f5feb694b2",
+    "reviewer": "site-review-epwU0UEiDgV20bWYHmXo4s5Xe1q53oxd4eQJcfuqoiE",
+    "source_sha256": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995",
+    "target_digest": "37df5063b7de831d997e404bf0932a785fe16e046dc3fb671cfb282317f9f1a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu Guo"
+    ],
+    "locator": "arXiv:2301.00334v3, §III.B, equation (24), printed and PDF p. 5. The definition of the reduced function is in §III.A, pp. 4–5, and Table I, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Yu Guo posed the unrestricted subadditivity conjecture in equation (24) of the preprint and retained it in v3. TrureTuring refutes the full conjecture at fixed revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 in D5.S3.Quantum.Entanglement.PartialNegativity.GuoHatSubadditivityRefutation.result, using a density state on two five-dimensional local systems with joint value 1/2 and marginal values 1/5 each.",
+    "revision": "7621e796d14e467eba44e5daecfd91f5feb694b2",
+    "sha256": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995"
+  },
+  "source_digest": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995",
+  "sources": {
+    "README.md": {
+      "sha256": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder BigOperators\n\n/-- A density matrix is positive semidefinite and has trace one. -/\ndef GuoPartialNegativity.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Trace out the second factor. -/\nnoncomputable def GuoPartialNegativity.traceRight {A B : Type*} [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun i j => ∑ b, ρ (i, b) (j, b)\n\n/-- Trace out the first factor. -/\nnoncomputable def GuoPartialNegativity.traceLeft {A B : Type*} [Fintype A]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun i j => ∑ a, ρ (a, i) (a, j)\n\n/-- Square root of the product of the two largest eigenvalues, counted with\nmultiplicity. In dimension one the missing second eigenvalue is zero. -/\nnoncomputable def GuoPartialNegativity.hHat {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : Matrix n n ℂ) (hρ : ρ.IsHermitian) : ℝ :=\n  if h : 2 ≤ Fintype.card n then\n    Real.sqrt (hρ.eigenvalues₀ ⟨0, by omega⟩ * hρ.eigenvalues₀ ⟨1, by omega⟩)\n  else 0\n\n/-- Guo, arXiv:2301.00334v3, equation (24). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (dA dB : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n      (hρ : GuoPartialNegativity.IsDensity ρ),\n    GuoPartialNegativity.hHat ρ hρ.1.1 ≤\n      GuoPartialNegativity.hHat (GuoPartialNegativity.traceRight ρ) (by\n        apply Matrix.IsHermitian.ext\n        intro i j\n        simp only [GuoPartialNegativity.traceRight, star_sum]\n        exact Finset.sum_congr rfl fun b _ => hρ.1.1.apply (i, b) (j, b)) +\n      GuoPartialNegativity.hHat (GuoPartialNegativity.traceLeft ρ) (by\n        apply Matrix.IsHermitian.ext\n        intro i j\n        simp only [GuoPartialNegativity.traceLeft, star_sum]\n        exact Finset.sum_congr rfl fun a _ => hρ.1.1.apply (a, i) (a, j))\n",
+    "state": "preparing",
+    "target_digest": "37df5063b7de831d997e404bf0932a785fe16e046dc3fb671cfb282317f9f1a5"
+  },
+  "target_id": "proposition"
+}
