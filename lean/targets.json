@@ -24,6 +24,30 @@
           "value": "原文将次可加性用作构造完全多体纠缠度量的条件之一。解决该无维数限制的不等式，能够确定部分负性的约化函数 $\\hat h$ 在任意有限维数下是否满足这一条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes either local dimension being zero. On a one-dimensional state the second eigenvalue is taken as zero, consistent with vanishing on pure local states. With a one-dimensional factor the other marginal has the joint spectrum.",
+        "correspondence": {
+          "conclusion": "The joint value is at most the sum of the values on the first and second marginals. The frozen proposition is the affirmative direction of the conjecture.",
+          "correspondence": "Finite index types represent the two subsystems. The two partial traces are entrywise sums, and the two leading entries of the decreasing Hermitian eigenvalue list give the spectral formula used in each term.",
+          "definitions": "The paper defines the function in Section Three, subsection A and Table One as the square root of the product of the two largest eigenvalues. Each marginal is the partial trace over the other subsystem.",
+          "hypotheses": "The quantifier ranges over all finite local dimensions and all positive semidefinite complex joint matrices with trace one. The joint density condition supplies Hermiticity.",
+          "reviewer": "site-review-epwU0UEiDgV20bWYHmXo4s5Xe1q53oxd4eQJcfuqoiE",
+          "scope": "The proposition is the complete unrestricted subadditivity conjecture of Yu Guo. The separate concavity and equality questions and the consequences for later multipartite constructions have their own scope.",
+          "source_statement": "Section Three, subsection B, equation twenty-four asks whether the reduced function of the joint state is bounded above by the sum of its values on the two marginals for every bipartite density matrix."
+        },
+        "dependencies": "The target uses Mathlib for finite matrices, positive semidefiniteness, the trace, and ordered Hermitian eigenvalues. The marginal Hermitian proofs follow entrywise from the joint Hermitian matrix. The Trureturing disproof is a separate submission.",
+        "domains": "Both local dimensions range over natural numbers. The complex joint matrix is indexed by the product of the two finite index types, and the reduced function takes real values.",
+        "evidence": {
+          "audit_sha256": "97c830e6e0e6094da7bb12f15db1ca92f492941c8519566d72ab182ca1849781",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c8db6c45f27d02e74954d924143a2a08fb9115316da3a787f7c8657bd10218e"
+        },
+        "nonvacuity": "For every pair of positive local dimensions a normalized projection onto a joint basis vector is a positive semidefinite matrix of trace one. The density condition does not select only pure states.",
+        "preparer": "site-publication-7621e796d14e467eba44e5daecfd91f5feb694b2",
+        "reviewer": "site-review-epwU0UEiDgV20bWYHmXo4s5Xe1q53oxd4eQJcfuqoiE",
+        "source_sha256": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995",
+        "target_digest": "37df5063b7de831d997e404bf0932a785fe16e046dc3fb671cfb282317f9f1a5"
+      },
       "source": {
         "authors": [
           "Yu Guo"
@@ -34,7 +58,7 @@
         "revision": "7621e796d14e467eba44e5daecfd91f5feb694b2",
         "sha256": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "37df5063b7de831d997e404bf0932a785fe16e046dc3fb671cfb282317f9f1a5"
     }
   }
