@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero factor gives an empty diagonal sum, so the trace-one hypothesis excludes it and leaves every positive dimension.",
+      "clause": "universal-domain",
+      "conclusion": "For every admitted joint matrix the comparison uses the reduced function of that matrix and of both marginals.",
+      "definitions": "The product of two finite index types models a product basis of the tensor product of the two complex Hilbert spaces.",
+      "dependencies": "The finite-index representation uses only Mathlib and the density predicate defined in the same target.",
+      "hypotheses": "The density hypothesis constrains the joint matrix and imposes no upper bound on either local dimension.",
+      "nonvacuity": "A projection onto a joint basis vector satisfies the state hypothesis for every pair of positive dimensions.",
+      "quantifiers": "The two natural dimensions are independent and the density matrix is universally quantified for each pair.",
+      "scope_and_credit": "This covers the unrestricted state-space quantifier in Guo’s equation twenty-four, including mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty matrix has trace zero. A rank-deficient normalized matrix, including a pure state, is allowed.",
+      "clause": "density-hypothesis",
+      "conclusion": "The density proof supplies the joint Hermitian argument and supports the two marginal Hermitian arguments.",
+      "definitions": "The Lean predicate is the conjunction of positive semidefiniteness and trace one, the density condition of the manuscript.",
+      "dependencies": "The predicate uses Mathlib matrix positivity and trace. No condition about separability is assumed.",
+      "hypotheses": "Positive semidefiniteness supplies Hermiticity and nonnegative eigenvalues. Trace one normalizes the state.",
+      "nonvacuity": "A rank-one orthogonal projection has trace one and is positive semidefinite in every nonempty joint dimension.",
+      "quantifiers": "The density condition applies to each universally quantified complex matrix on the joint index set.",
+      "scope_and_credit": "Guo quantifies over all density matrices. The hypothesis places no purity, rank, or separability restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional second factor the sum has one term and the first marginal preserves the joint spectrum.",
+      "clause": "first-marginal",
+      "conclusion": "The matrix indexed by the first factor supplies the first summand on the right of the conjectured inequality.",
+      "definitions": "The construction holds both first-factor indices fixed and sets the two second-factor indices equal while summing.",
+      "dependencies": "The formula uses a finite sum, and the Hermitian witness follows by conjugating the sum and using the joint witness.",
+      "hypotheses": "The sum is finite, and the Hermiticity of the joint matrix gives Hermiticity of the sum entry by entry.",
+      "nonvacuity": "The partial trace of a normalized joint basis projection is the normalized projection onto its first basis component.",
+      "quantifiers": "The first marginal is determined by every admitted joint state. Each entry sums over all indices of the second factor.",
+      "scope_and_credit": "This is the first of the two reduced density matrices used in Guo’s equation twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional first factor the sum has one term and the second marginal preserves the joint spectrum.",
+      "clause": "second-marginal",
+      "conclusion": "The matrix indexed by the second factor supplies the second summand on the right of the conjectured inequality.",
+      "definitions": "The construction holds both second-factor indices fixed and sets the two first-factor indices equal while summing.",
+      "dependencies": "The formula uses a finite sum, and the Hermitian witness follows by conjugating the sum and using the joint witness.",
+      "hypotheses": "The sum is finite, and the Hermiticity of the joint matrix gives Hermiticity of the sum entry by entry.",
+      "nonvacuity": "The partial trace of a normalized joint basis projection is the normalized projection onto its second basis component.",
+      "quantifiers": "The second marginal is determined by every admitted joint state. Each entry sums over all indices of the first factor.",
+      "scope_and_credit": "This is the second of the two reduced density matrices used in Guo’s equation twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues occupy distinct positions when their multiplicity permits it. A missing second position yields zero.",
+      "clause": "spectral-reduced-function",
+      "conclusion": "The Lean real square root of the product is the reduced function of partial negativity defined by Guo.",
+      "definitions": "The first two positions in the decreasing Hermitian eigenvalue list are the largest two eigenvalues with multiplicity.",
+      "dependencies": "Mathlib supplies the decreasing Hermitian eigenvalue list and real square root. The dimension test justifies both indices.",
+      "hypotheses": "The joint state and its two marginals are positive semidefinite, so the two eigenvalues used in the product are nonnegative.",
+      "nonvacuity": "The maximally mixed two-dimensional state has two equal eigenvalues of one half and produces a nonzero function value.",
+      "quantifiers": "The same definition is applied to the joint state and to each of the two marginal states.",
+      "scope_and_credit": "The formula agrees with Section Three, subsection A and Table One of Guo’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one factor has dimension one, the other marginal has the joint spectrum and the inequality is an equality.",
+      "clause": "dimension-boundary",
+      "conclusion": "The sole density matrix in dimension one is pure and its reduced-function value is zero under the stated convention.",
+      "definitions": "The cardinality branch uses the two eigenvalue positions when both exist and returns zero otherwise.",
+      "dependencies": "The finite cardinality comparison makes both indices well typed where they exist. The trace uses the finite diagonal sum.",
+      "hypotheses": "The trace-one density constraint prevents zero-dimensional joint states, and therefore prevents zero-dimensional marginals.",
+      "nonvacuity": "There is a trace-one matrix on a one-dimensional space, so the one-dimensional convention applies to a genuine state.",
+      "quantifiers": "The joint and both marginal states use the same spectral definition, including local dimension one.",
+      "scope_and_credit": "The one-dimensional convention extends the displayed spectral formula compatibly with the pure-state reduced function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is admitted by the inequality, including when one factor is one-dimensional or the joint state is a pure product.",
+      "clause": "subadditivity",
+      "conclusion": "The Lean comparison is weak and in the same direction as equation twenty-four, with the joint value on the left.",
+      "definitions": "The left side evaluates the spectral function on the joint state. The right side sums its evaluations on both partial traces.",
+      "dependencies": "The proposition depends on the density predicate, the spectral function, and the two finite partial-trace definitions.",
+      "hypotheses": "The argument is a trace-one positive semidefinite joint state. No concavity or equality-case assumption enters the target.",
+      "nonvacuity": "Normalized joint basis projections give admissible instances, and the hypothesis also admits mixed examples.",
+      "quantifiers": "The inequality is required for all pairs of finite local dimensions and all joint density matrices on their product.",
+      "scope_and_credit": "The affirmative conjecture is due to Yu Guo. The pinned Trureturing declaration separately gives its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c8db6c45f27d02e74954d924143a2a08fb9115316da3a787f7c8657bd10218e",
+  "repository": "lean4human/L4H-20261209-215009-12EF-GuoPartialNegativityHHatSubadditivity",
+  "reviewer_operation": "site-review-epwU0UEiDgV20bWYHmXo4s5Xe1q53oxd4eQJcfuqoiE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Guo defines the reduced function in Section Three, subsection A and Table One and poses equation twenty-four in subsection B for every bipartite density matrix. The clauses cover the entire quantifier, the joint density condition, both partial traces, the ordered spectral definition and its dimension convention, and the exact direction of the inequality. The separately posed concavity and equality questions place no extra hypotheses on equation twenty-four.",
+  "source_digest": "b798642cd07d1a3c452a0f7e4cba18b45650e325e5c0513ef12713d51dc8e995",
+  "target_id": "proposition"
+}
